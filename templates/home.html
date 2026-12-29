@@ -1,7 +1,10 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Movie World</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='watchlist.css') }}">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static',filename='styles/moviestyles.css') }}">
 </head>
@@ -90,7 +93,9 @@
     </div>
 </div>
 
-<div id="render-movie-details"></div>
+<section id="watchlist" aria-label="Saved movies"></section>
+<div id="render-movie-details" role="region" aria-label="Movie results" tabindex="0"></div>
+<script src="{{ url_for('static', filename='watchlist.js') }}"></script>
 
 <div class="next-button-class hidden" id="next-button-div">
     <button id = "prev-button">Load Prev</button>

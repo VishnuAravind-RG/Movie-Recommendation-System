@@ -1,0 +1,23 @@
+#watchlist {
+    margin: 1rem auto;
+    padding: 1rem;
+    max-width: 52rem;
+    background: #f5f6fb;
+    color: #17233c;
+    border-radius: .6rem;
+    overflow-wrap: anywhere;
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+#watchlist h2 { margin: 0; }
+#watchlist li { margin-block: .5rem; }
+#render-movie-details { overflow-x: auto; }
+button[data-watch-id] {
+    background: #173965;
+    color: white;
+    border: 0;
+    border-radius: .35rem;
+    padding: .65rem 1rem;
+    min-height: 44px;
+    cursor: pointer;
+}
+button[data-watch-id]:focus-visible { outline: 3px solid #d87806; outline-offset: 2px; }

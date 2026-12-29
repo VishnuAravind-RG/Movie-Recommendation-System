@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchlist demo</title>
+<link rel="stylesheet" href="watchlist.css">
+<h1>Movie night</h1>
+<section id="watchlist" aria-label="Saved movies"></section>
+<h2>Results</h2>
+<div id="results"></div>
+<script src="watchlist.js"></script>
+<script>
+for (const [id, title] of [[1, "Moon Harbour"], [2, "East & West"], ["1", "Moon Harbour"]]) {
+    const row = document.createElement("p");
+    row.append(title + " ", watchButton(id, title));
+    document.getElementById("results").append(row);
+}
+</script>
+</html>

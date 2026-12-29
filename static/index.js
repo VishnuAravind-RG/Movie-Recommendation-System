@@ -1,5 +1,5 @@
 let $ = jQuery;
-let url = "http://localhost:5000/";
+let url = "/";
 
 let movie_table_headers = ["MovieID", "Title", "Duration", "IMDB ID", "CensorRating", "Popularity", "TagLine"];
 let current_offset = 0;
@@ -25,18 +25,23 @@ function display_movie_details(header, data){
         }
 
     }
+    $header_row.append($("<th scope='col'>Watchlist</th>"));
     $movie_table.append($header_row);
 
     for(let i = 0; i < data.length; i++){
         let $data_row = $("<tr class='movie-row'></tr>");
         for(let j = 0; j < data[i].length; j++){
-            if(j == imdb_col){
-                $data_row.append($("<td class='movie-col'><a target='_blank' href='https://www.imdb.com/title/"+data[i][j]+"/'>" + data[i][j] + "</a></td>"));
+            const cell = $("<td class='movie-col'></td>");
+            const value = String(data[i][j] ?? "");
+            if (j === imdb_col && /^tt[0-9]+$/.test(value)) {
+                cell.append($("<a target='_blank' rel='noopener'></a>")
+                    .attr("href", "https://www.imdb.com/title/" + value + "/").text(value));
+            } else {
+                cell.text(value);
             }
-            else {
-                $data_row.append($("<td class='movie-col'>"+ data[i][j] +"</td>"));
-            }
+            $data_row.append(cell);
         }
+        $data_row.append($("<td class='movie-col'></td>").append(watchButton(data[i][0], data[i][1])));
         $movie_table.append($data_row);
     }
 
